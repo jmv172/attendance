@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Set up school | J-SPARK{% endblock %}
+{% block auth %}
+<div class="auth-card"><div class="brand auth-brand"><span class="brand-mark">JS</span><span>J-SPARK<small>SMART ATTENDANCE</small></span></div>
+<div class="eyebrow">FIRST-TIME SETUP</div><h1>Register your school</h1><p class="muted">Create the DOS administrator account for this school. Keep your password private.</p>
+<form method="post">
+<label>School name</label><input name="school_name" required placeholder="e.g. Example Secondary School">
+<label>Administrator username</label><input name="username" required minlength="3" placeholder="Choose a username">
+<label>Password</label><input name="password" type="password" required minlength="10" placeholder="At least 10 characters">
+<button class="btn btn-primary full">Create school and administrator</button>
+</form><p class="tiny muted">Your database and private device key are stored locally on this computer.</p></div>
+{% endblock %}

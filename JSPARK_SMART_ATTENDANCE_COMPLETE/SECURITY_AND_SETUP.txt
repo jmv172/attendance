@@ -1,0 +1,9 @@
+J-SPARK Smart Attendance security notes
+
+1. Never commit the instance folder, device private key, database, Wi-Fi password, or real .env file.
+2. The initial setup generates a random device key and stores it in instance/private_config.json.
+3. The ESP8266 firmware template contains placeholders only. Add your real Wi-Fi details and device key locally before compiling/uploading.
+4. The starter project listens on 0.0.0.0:5000 so an ESP8266 on the same trusted LAN can reach it. Configure Windows Firewall to allow Python on Private networks only. Do not create a public port-forward or expose the Flask development server to the internet.
+5. If enabling LAN access, change the final app.run line to app.run(host="0.0.0.0", port=5000, debug=False), then permit private-network access to Python/port 5000 in Windows Firewall. Do not create a public port-forward.
+6. The admin login session uses a persistent random secret stored in instance/session_secret.txt unless FLASK_SECRET_KEY is set. The instance folder is ignored by Git. For a hosted deployment, set a long random FLASK_SECRET_KEY as an environment variable. Do not store it in Git.
+7. The browser does not store the device key. Device authentication is between ESP8266 and Flask API.

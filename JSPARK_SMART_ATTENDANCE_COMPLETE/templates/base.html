@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>{% block title %}J-SPARK Attendance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin_id') %}
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">JS</span><span>J-SPARK<small>SMART ATTENDANCE</small></span></a>
+    <div class="nav-label">MAIN MENU</div>
+    <a href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+    <a href="{{ url_for('dashboard') }}#classes">▤ <span>Classes & Students</span></a>
+    <a href="{{ url_for('device_settings') }}">⌁ <span>ESP8266 Devices</span></a>
+    <a href="{{ url_for('reports') }}">▥ <span>Attendance Reports</span></a>
+    <div class="sidebar-bottom"><div class="user-dot">{{ session.get('username','A')[:1].upper() }}</div><div>{{ session.get('username') }}<small>School administrator</small></div><a class="logout" href="{{ url_for('logout') }}">↪</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="muted">School workspace</span><strong>{{ (school_name if school_name is defined else 'J-SPARK School') }}</strong></div><div class="top-actions"><span class="online-dot"></span> Local Flask workspace <a class="btn btn-light btn-small" href="{{ url_for('device_settings') }}">Connect device</a></div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+{% else %}
+<main class="auth-shell">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block auth %}{% endblock %}
+</main>
+{% endif %}
+</body></html>

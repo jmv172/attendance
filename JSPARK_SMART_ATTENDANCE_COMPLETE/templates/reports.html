@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Reports | J-SPARK{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ATTENDANCE RECORDS</div><h1>Attendance reports</h1><p class="muted">View attendance by date and export a CSV report.</p></div></div>
+<section class="panel"><form class="inline-form" method="get"><label class="inline-label">Select date</label><input type="date" name="date" value="{{ selected }}"><button class="btn btn-primary">Show report</button><a class="btn btn-light" href="{{ url_for('export_csv',date=selected) }}">Export CSV ↓</a><button class="btn btn-light" type="button" onclick="window.print()">Print / Save PDF</button></form>
+<div class="table-wrap"><table><thead><tr><th>Student number</th><th>Student</th><th>Class</th><th>Arrival</th><th>Departure</th><th>Status</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.student_number or '—' }}</td><td><strong>{{ r.full_name }}</strong></td><td>{{ r.class_name }}</td><td>{{ r.arrival_time or '—' }}</td><td>{{ r.departure_time or '—' }}</td><td>{% if r.arrival_time %}<span class="tag present">{{ r.status }}</span>{% else %}<span class="tag absent">Absent</span>{% endif %}</td></tr>{% else %}<tr><td colspan="6">No students found.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

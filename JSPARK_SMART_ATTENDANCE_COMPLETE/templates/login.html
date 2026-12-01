@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login | J-SPARK{% endblock %}
+{% block auth %}
+<div class="auth-card"><div class="brand auth-brand"><span class="brand-mark">JS</span><span>J-SPARK<small>SMART ATTENDANCE</small></span></div>
+<div class="eyebrow">ADMINISTRATOR ACCESS</div><h1>Welcome back</h1><p class="muted">Sign in to manage your school's attendance.</p>
+<form method="post"><label>Username</label><input name="username" required autocomplete="username"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><button class="btn btn-primary full">Sign in</button></form>
+</div>
+{% endblock %}

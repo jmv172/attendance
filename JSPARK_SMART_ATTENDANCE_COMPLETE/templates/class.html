@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ cls.name }} | J-SPARK{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow"><a href="{{ url_for('dashboard') }}">DASHBOARD</a> / CLASS</div><h1>{{ cls.name }}</h1><p class="muted">Upload a CSV student list or add students individually.</p></div><a class="btn btn-light" href="{{ url_for('dashboard') }}">← Back</a></div>
+<div class="two-col">
+<section class="panel"><h2>Upload student list</h2><p class="muted">CSV columns: student_number, full_name, rfid_uid. Save Excel as CSV before uploading.</p>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('upload_students',class_id=cls.id) }}"><input type="file" name="file" accept=".csv" required><button class="btn btn-primary">Upload CSV</button></form>
+<a class="text-link" href="{{ url_for('static',filename='student_template.csv') }}" download>Download CSV template</a>
+</section>
+<section class="panel"><h2>Add student manually</h2><form method="post" action="{{ url_for('add_student',class_id=cls.id) }}"><label>Student number</label><input name="student_number" placeholder="Optional"><label>Full name</label><input name="full_name" required placeholder="Student full name"><label>RFID UID</label><input name="rfid_uid" placeholder="Scan card UID / enter UID"><button class="btn btn-primary">Add student</button></form></section>
+</div>
+<section class="panel"><div class="panel-head"><h2>Student list <span class="count">{{ students|length }}</span></h2></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>Student number</th><th>Full name</th><th>RFID UID</th><th></th></tr></thead><tbody>{% for s in students %}<tr><td>{{ s.student_number or '—' }}</td><td><strong>{{ s.full_name }}</strong></td><td><code>{{ s.rfid_uid or 'Not assigned' }}</code></td><td><form method="post" action="{{ url_for('delete_student',student_id=s.id) }}" onsubmit="return confirm('Delete this student and attendance history?')"><button class="icon-btn danger">×</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No students in this class yet.</div>{% endif %}
+</section>
+{% endblock %}
